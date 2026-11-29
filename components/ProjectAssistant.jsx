@@ -38,15 +38,15 @@ export default function ProjectAssistant(){
  }
  function newChat(){if(busy)return;setProject('');setMessages([]);setDraft('');setError('');setFailed('');setMode('chat');input.current?.focus();}
  return <>
-  <button className="assistant-launcher" ref={launcher} aria-label={open?'Close AI property assistant':'Open AI property assistant'} aria-expanded={open} aria-controls="property-assistant" onClick={()=>setOpen(v=>!v)}>{open?'×':'⌁'}<span>{open?'Close':'Ask Gaamup AI'}</span></button>
-  {open&&<section id="property-assistant" className="property-assistant ai-assistant" role="dialog" aria-label="Gaamup AI assistant">
+  <button className="assistant-launcher" ref={launcher} aria-label={open?'Close AI property assistant':'Open AI property assistant'} aria-expanded={open} aria-controls="property-assistant" onClick={()=>setOpen(v=>!v)}>{open?'×':'⌁'}<span>{open?'Close':'Ask GaamUP AI'}</span></button>
+  {open&&<section id="property-assistant" className="property-assistant ai-assistant" role="dialog" aria-label="GaamUP AI assistant">
    <header><div><small>GAAMUP AI</small><h2>Let’s talk.</h2></div><div className="assistant-header-actions"><button type="button" aria-label="Start a new conversation" title="New conversation" onClick={newChat} disabled={busy}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 8M4 4v6h6"/></svg></button><button type="button" aria-label="Close assistant" onClick={close}>×</button></div></header>
    <nav className="assistant-tabs" aria-label="Assistant sections">{[['chat','Chat'],['projects','Projects'],['enquiry','Enquire']].map(([value,label])=><button type="button" key={value} aria-pressed={mode===value} onClick={()=>setMode(value)}>{label}</button>)}</nav>
    {mode==='chat'?<div className="assistant-chat">
     <div className="assistant-conversation" ref={log} role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversation">
-     <div className="chat-message assistant"><span>Gaamup AI</span><p>{CHAT_GREETING}</p></div>
+     <div className="chat-message assistant"><span>GaamUP AI</span><p>{CHAT_GREETING}</p></div>
      {!messages.length&&!busy&&<div className="chat-starters">{['I’m looking for a home','Compare your projects','Help with the website'].map(text=><button type="button" key={text} onClick={()=>send(text)}>{text}</button>)}</div>}
-     {messages.map((message,index)=><div key={index} className={`chat-message ${message.role}`}><span>{message.role==='user'?'You':'Gaamup AI'}</span><p>{message.content}</p>{message.projects?.map(item=><div className="chat-project" key={item.id}><Link href={item.href} onClick={()=>setOpen(false)}>{item.name}</Link><p>{item.location} · {item.price}</p><button type="button" onClick={()=>enquire(item.name)}>Enquire about this project</button></div>)}</div>)}
+     {messages.map((message,index)=><div key={index} className={`chat-message ${message.role}`}><span>{message.role==='user'?'You':'GaamUP AI'}</span><p>{message.content}</p>{message.projects?.map(item=><div className="chat-project" key={item.id}><Link href={item.href} onClick={()=>setOpen(false)}>{item.name}</Link><p>{item.location} · {item.price}</p><button type="button" onClick={()=>enquire(item.name)}>Enquire about this project</button></div>)}</div>)}
      {busy&&<><div className="chat-message user"><span>You</span><p>{pendingText}</p></div><p className="chat-thinking" role="status"><span className="loading-spinner" aria-hidden="true"/>Thinking…</p></>}
      {error&&<div className="chat-error" role="alert"><p>{error}</p><button type="button" onClick={()=>send(failed)} disabled={busy}>Retry reply</button><button type="button" onClick={()=>enquire()}>Send an enquiry</button></div>}
     </div>

@@ -11,7 +11,7 @@ export default async function CatalogPage({city, query}) {
     <main id="destination" className="city-catalog">
       <Link href="/#locations" className="catalog-back" prefetch={false}>Back to the railway</Link>
       <div className="catalog-heading"><div>
-        <span className="eyebrow">Gaamup reality / RESIDENTIAL COLLECTION</span>
+        <span className="eyebrow">GaamUP reality / RESIDENTIAL COLLECTION</span>
         <h1>{city ? <>Properties for sale in <em>{city.name}.</em></> : <>Explore <em>all properties.</em></>}</h1>
       </div></div>
       <p className="catalog-note">Explore homes, compare details and step inside in 3D.</p>

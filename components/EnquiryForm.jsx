@@ -30,7 +30,7 @@ export default function EnquiryForm({project='',source='contact'}){
   <div className="enquiry-wide">{field('email','Email','email',{autoComplete:'email',maxLength:150})}</div>
   <label className="enquiry-field enquiry-wide">Tell us about your plans<textarea name="message" required rows="3" maxLength={2000} defaultValue={project?`I would like to know more about ${project}.`:''}/></label>
   <div className="enquiry-trap" aria-hidden="true"><label>Leave empty<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
-  <label className="enquiry-consent enquiry-wide"><input type="checkbox" name="consent" required/><span>I agree to be contacted by Gaamup Reality about this enquiry. My details are saved securely for follow-up.</span></label>
+  <label className="enquiry-consent enquiry-wide"><input type="checkbox" name="consent" required/><span>I agree to be contacted by GaamUP Reality about this enquiry. My details are saved securely for follow-up.</span></label>
   {!config&&!error&&<p className="enquiry-wide enquiry-verification" role="status"><span className="loading-spinner" aria-hidden="true"/>Preparing the secure form…</p>}
   <div ref={challenge} className="enquiry-wide"/>
   {config?.siteKey&&!token&&!error&&<p className="enquiry-wide enquiry-verification">Complete the verification above to send your enquiry.</p>}
