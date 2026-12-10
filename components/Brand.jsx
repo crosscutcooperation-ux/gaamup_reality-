@@ -1,5 +1,5 @@
 import Link from 'next/link';
 
 export default function Brand(){
-  return <Link className="brand gaamup-brand" href="/" aria-label="GaamUP Properties home"><img src="/assets/brand/gaamup-mark.png?v=20261127" alt="" width="52" height="52"/><span className="gaamup-wordmark">GaamUP<span>Properties</span></span></Link>;
+  return <Link className="brand gaamup-brand" href="/" aria-label="GaamUP home"><img className="gaamup-logo" src="/assets/brand/gaamup-logo.webp" alt="GaamUP" width="1330" height="1182"/></Link>;
 }
